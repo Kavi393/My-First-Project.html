@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>megical night sky</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            overflow: hidden;
+            background: #020817;
+            font-family: Arial, sans-serif;
+        }
+
+        .scene{
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(to bottom,
+            #020817 0%,
+            #101c42 50%,
+            #263c65 100%);
+        }
+
+        /* Stars */
+        .stars{
+            position: absolute;
+            inset: 0;
+        }
+
+        .star{
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+            box-shadow: 0 0 8px white;
+        }
+
+        @keyframes twinkle{
+            from{ opacity: 1; transform: scale(0.7);}
+            to {opacity: 1; transform: scale(1.3);}
+        }
+
+        /* Moon */
+        .moon{
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: #fff7d1;
+            top: 12%;
+            right: 18%;
+            box-shadow: 
+            0 0 30px #fff4bb,
+            0 0 70px #fff1a8,
+            0 0 130px rgba(225,244,180,0.5);
+            animation: moonGlow 4s infinite alternate;
+        }
+        
+        @keyframes moonGlow {
+            from { box-shadow: 0 0 30px #fff4bb,0 0 70px #fff1a8;}
+            to {box-shadow: 0 0 50px white, 0 0 110px #ffe91a;}
+        }
+
+        /* Clouds */
+        .cloud{
+            position: absolute;
+            width: 160px;
+            height: 45px;
+            background: rgb(160,117,205,0.18);
+            border-radius: 50px;
+            filter: blur(7px);
+            animation: moveCloud 35s linear infinite;
+        }
+
+        .cloud::before,
+        .cloud::after{
+            content:"";
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .cloud::before{
+            width: 75px;
+            height: 65px;
+            top: -25px;
+            left: 25px;
+        }
+
+        .cloud::after{
+            width: 85px;
+            height: 70px;
+            top: -35px;
+            right: 20px;
+        }
+
+        .cloud1{
+            top: 25%;
+            left: -200px;
+        }
+
+        .cloud2{
+            top: 40%;
+            left: -300px;
+            animation-delay: 12s;
+        }
+
+        
+        @keyframes moveCloud {
+            from{transform:translate(-200px);}
+            to {transform:translateX(130vw);}
+        }
+
+        /* Mountain */
+        .mountains{
+            position: absolute;
+            bottom: 25%;
+            width: 100%;
+            height: 300px;
+        }
+
+        .mountain{
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            border-left: 220px solid transparent;
+            border-right: 220px solid transparent;
+            border-bottom: 260px solid #101d35;
+        }
+
+        .m1{left: -100px;}
+        .m2{
+            left: 25%;
+            border-bottom-color: #172744;
+            border-bottom-width: 210px;
+        }
+
+        .m3{
+            right: -100px;
+            border-bottom-color: #0c192e;
+            border-bottom-width: 280px;
+        }
+
+        /* Lake */
+        .lake{
+            position: absolute;
+            bottom: 0;
+            height: 28%;
+            width: 100%;
+            background: linear-gradient(to bottom,#172c50,#07152b);
+        }  
+
+        /* Moon reflection */
+        .reflection {
+            position: absolute;
+            bottom: 0;
+            height: 100%;
+            top: 5%;
+            right: 21%;
+            width: 100px;
+            background: linear-gradient(to bottom,
+            rgba(225,241,174,0.7),
+            rgba(225,235,160,0.05),
+            transparent);
+            filter: blur(18px);
+            animation: shimmer 3s infinite alternate;
+        }
+
+        @keyframes shimmer{
+            from{opacity: 0.3; transform: scaleX(0.7);}
+            to {opacity: 0.8;transform: scaleX(1.3);}
+        }
+
+        /* Water wave */
+        .wave{
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: rgba(225,235,175,0.3);
+            border-radius: 50%;
+            animation: wave 4s infinite east-in-out;
+        }
+
+        @keyframes wave{
+            0%,100%{ transform: scaleX(0.4);
+            opacity: 0.2;}
+            50%{transform: scaleX(1); opacity:0.7;}
+        }
+
+        .message{
+            position:absolute;
+            top: 7%;
+            left: 8%;
+            color: white;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px #a9c9ff;
+        }
+
+        .message h1 {
+            font-size: clamp(22px,4vw,42px);
+            margin-bottom: 10px;
+        }
+
+        .message p{
+            font-size: 14px;
+            color: #c3d5f5;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class"scene">
+
+        <div class="stars" id="stars"></div>
+
+        <div class="moon"></div>
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+
+        <div class="message">
+            <h1>Dream Under The Moon</h1>
+            <p>Where silence meet the stars</p>
+        </div>
+        <div class="mountain">
+            <div class="mountain m1"></div>
+        <div class="mountain m2"></div>
+        <div class="mountain m3"></div>
+        </div>
+
+        <div class="lake">
+            <div class="reflection"></div>
+        </div>
+        
+    </div>
+
+
+<script>
+       //Generate random stars
+       const stars=
+       document.getElementById("stars");
+
+       for(let i=0; i<150; i++) {
+        const star=
+        document.createElement("div");
+        star.className="star";
+
+        const size=Math.random()*3 + 1;
+
+        star.style.width = size +"px";
+        star.style.height =size +"px";
+
+        star.style.left = Math.random()*100+"%";
+        star.style.top =Math.random()*75+"%";
+
+        star.style.animationDelay=Math.random()*3+"s";
+        star.style.animationDuration=(Math.random()*3+1) + "s";
+
+        stars.appendChild(star);
+       }
+
+       //Create water waves
+       const lake=
+       document.querySelector(".lake");
+
+       for(let i=0; i<12; i++){
+        const wave=
+        document.createElement("div");
+        wave.className="wave";
+
+        wave.style.top=(15 + i*7) + "%";
+        wave.style.animationDelay=
+        Math.random()*3 + "s";
+        wave.style.width =(Math.random()*50 + 30) +"%";
+        wave.style.left=(Math.random()*40 + 30) +"%";
+
+        lake.appendChild(wave);
+       }
+
+</script>
+
+</body>
+</html>
